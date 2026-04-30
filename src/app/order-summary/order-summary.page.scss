@@ -1,0 +1,35 @@
+.os-container{
+  --background: #d8f3dc;
+  display:flex;justify-content:center;align-items:flex-start;min-height:100%;
+}
+.os-card{
+  width:min(94vw, 560px); margin:40px auto; background:#ffffff; border-radius:24px; padding:24px; box-shadow:0 16px 40px rgba(27,67,50,.15);
+  position: relative;
+  border-top: 8px solid #2d6a4f;
+}
+.os-banner{ display:flex; gap:16px; align-items:center; padding:16px; background:linear-gradient(135deg,#e8f5e9,#b7e4c7); border-radius:16px; color:#1b4332; box-shadow:0 8px 24px rgba(27,67,50,.08); }
+.os-banner ion-icon{ font-size:28px; color:#2d6a4f; }
+.os-banner-title{ font-weight:800; font-size:1.1rem; }
+.os-banner-window{ font-weight:600; opacity:.95; }
+
+.os-title{ margin:24px 6px 12px; color:#1b4332; font-weight:800; font-size:1.4rem; text-align: center; text-transform: uppercase; letter-spacing: 1px; }
+
+.os-list ion-item { --background: transparent; border-bottom: 2px dashed rgba(45, 106, 79, 0.1); margin-bottom: 8px; --inner-padding-end: 0; }
+.os-list ion-item::part(native) { border-width: 0 !important; }
+.os-list ion-item h3{ color:#1b4332; font-weight:800; font-size: 1.1rem; }
+.os-list ion-item p{ color:#2d6a4f; font-weight: 500; }
+.os-price{ font-weight:800; color:#1b4332; font-size: 1.1rem; }
+
+.os-total{ display:flex; justify-content:space-between; align-items:center; padding:16px 8px; margin-top:16px; border-top:3px solid #1b4332; color:#1b4332; font-weight: 800; }
+.os-total-amt{ font-size:1.4rem; font-weight:800; color: #1b4332; }
+
+.os-actions{ margin-top:24px; }
+.os-primary{ --background: linear-gradient(135deg, #2d6a4f 0%, #1b4332 100%); --border-radius: 14px; --box-shadow: 0 8px 24px rgba(27, 67, 50, 0.4); color:#fff; font-weight: 800; height: 56px; font-size: 18px; transition: all 0.3s ease; }
+.os-primary::part(native):hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(27, 67, 50, 0.6); }
+
+.os-close{
+  position:absolute; top:10px; right:10px; width:36px; height:36px; display:grid; place-items:center;
+  border:none; border-radius:50%; background:rgba(0,0,0,.08); color:#1b4332; cursor:pointer;
+}
+.os-countdown{ margin:8px 6px; color:#2d6a4f; text-align:center; font-weight:600; }
+ion-progress-bar{ margin: 0 6px 8px; }

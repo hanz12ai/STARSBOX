@@ -1,0 +1,82 @@
+<ion-content fullscreen class="landing-page">
+  <div class="pattern-overlay"></div>
+  <!-- Background Pattern -->
+  <div class="background-pattern">
+    <div class="floating-element coffee-bean" style="--delay: 0s; --x: 10%; --y: 20%;"></div>
+    <div class="floating-element coffee-bean" style="--delay: 2s; --x: 80%; --y: 30%;"></div>
+    <div class="floating-element coffee-bean" style="--delay: 4s; --x: 20%; --y: 70%;"></div>
+    <div class="floating-element star" style="--delay: 1s; --x: 70%; --y: 15%;"></div>
+    <div class="floating-element star" style="--delay: 3s; --x: 15%; --y: 80%;"></div>
+    <div class="floating-element leaf" style="--delay: 5s; --x: 85%; --y: 75%;"></div>
+  </div>
+  
+  
+  <!-- Top Section (Header) -->
+  <div class="header-section">
+    <!-- Language Switcher -->
+    <div class="language-switcher">
+      <ion-icon name="globe-outline"></ion-icon>
+    </div>
+    
+    <!-- Logo -->
+    <div class="logo-container">
+      <div class="logo-glow"></div>
+      <img src="assets/logo.png" alt="Starbucks Logo" class="main-logo logo">
+    </div>
+    
+    <!-- Brand Name -->
+    <div class="brand-container">
+      <h1 class="brand-name">
+        <span class="star-green">STARS</span><span class="box-white">BOX</span>
+      </h1>
+      <h3 class="brand-greek">
+        <span class="highlight">ΣΤΑΡ</span>ΣΒΟΞ
+      </h3>
+      <p class="tagline">Your Daily Cup, Reimagined</p>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <div class="hero-section">
+    <!-- Main Splash Image -->
+    <div class="hero-image-container">
+      <div class="image-glow"></div>
+      <div class="splash-image">
+        <img src="assets/img land.png" alt="Coffee Splash" class="main-splash">
+      </div>
+      <!-- Reflection -->
+      <div class="reflection-image">
+        <img src="assets/img land.png" alt="Coffee Splash Reflection" class="reflection-splash">
+      </div>
+    </div>
+  </div>
+
+  <!-- Call to Action Section -->
+  <div class="cta-section">
+    <!-- Primary CTA -->
+    <div class="cta-container">
+      <ion-button 
+        class="primary-cta" 
+        (click)="goToAuth()"
+        fill="solid"
+      >
+        <ion-icon name="cafe-outline" slot="start"></ion-icon>
+        Get Started
+        <div class="button-glow"></div>
+      </ion-button>
+      <div class="cta-tagline">Start your coffee journey now</div>
+    </div>
+  </div>
+
+  <!-- Loading Animation (Optional) -->
+  <div class="loading-overlay" *ngIf="isLoading">
+    <div class="coffee-loading">
+      <div class="coffee-cup">
+        <div class="coffee-pour"></div>
+      </div>
+      <p>Brewing your experience...</p>
+    </div>
+  </div>
+
+  
+</ion-content>

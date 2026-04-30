@@ -1,0 +1,90 @@
+.item-lines {
+  display: grid;
+  gap: 4px;
+}
+
+.item-lines .row {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 8px;
+  row-gap: 2px;
+}
+
+.item-lines .row .cell {
+  white-space: nowrap; 
+  font-size: 0.8rem;
+  line-height: 1.2;
+  color: #2d6a4f;
+  font-weight: 500;
+}
+
+.item-lines .row .sep { display: none; }
+.item-lines .row .cell:not(:first-child)::before {
+  content: '•';
+  opacity: 0.5;
+  margin: 0 6px 0 2px;
+}
+
+.qty-controls {
+  background: #f0f4f2;
+  border-radius: 12px;
+  padding: 2px;
+}
+
+.qty-controls ion-button {
+  --background: transparent;
+  --color: #1b4332;
+  --box-shadow: none;
+  font-weight: bold;
+}
+
+.qty-controls ion-input::part(native) {
+  text-align: center;
+  font-weight: 700;
+  color: #1b4332;
+}
+
+ion-label h2 {
+  margin: 0 0 6px 0;
+  line-height: 1.2;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1b4332;
+}
+
+ion-list {
+  background: transparent;
+  padding: 12px;
+}
+
+ion-item {
+  --background: #ffffff;
+  --border-radius: 16px;
+  --padding-start: 16px;
+  --inner-padding-end: 16px;
+  --inner-padding-top: 12px;
+  --inner-padding-bottom: 12px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 16px rgba(27, 67, 50, 0.05);
+  border: 1px solid rgba(45, 106, 79, 0.05);
+  --border-width: 0;
+}
+
+ion-footer {
+  box-shadow: 0 -8px 24px rgba(27, 67, 50, 0.08);
+}
+ion-footer ion-toolbar {
+  --background: #ffffff;
+  --color: #1b4332;
+  padding: 8px;
+}
+ion-footer ion-title {
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+ion-footer ion-button {
+  --background: #1b4332;
+  --background-hover: #2d6a4f;
+  margin-right: 8px;
+}
+

@@ -1,0 +1,7 @@
+{
+  "name": "STRATSBOX",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

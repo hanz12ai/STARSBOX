@@ -1,0 +1,371 @@
+<ion-menu side="start" menuId="main-menu" contentId="homepage-content">
+  <ion-content>
+    <div class="menu-wrapper">
+      <div class="menu-section">
+        <h3>General</h3>
+        <ion-list lines="none">
+          <ion-item button (click)="toggleHelpSupport()">
+            <ion-icon slot="start" name="help-circle-outline"></ion-icon>
+            <ion-label>Help & Support</ion-label>
+            <ion-icon slot="end" [name]="helpSupportExpanded ? 'chevron-down' : 'chevron-forward'"></ion-icon>
+          </ion-item>
+          <!-- Help & Support Dropdown -->
+          <div class="dropdown-content" [class.expanded]="helpSupportExpanded">
+            <ion-item button class="dropdown-item">
+              <ion-icon slot="start" name="call-outline"></ion-icon>
+              <ion-label>Contact Us</ion-label>
+            </ion-item>
+            <ion-item button class="dropdown-item">
+              <ion-icon slot="start" name="chatbubble-outline"></ion-icon>
+              <ion-label>Live Chat</ion-label>
+            </ion-item>
+            <ion-item button class="dropdown-item">
+              <ion-icon slot="start" name="mail-outline"></ion-icon>
+              <ion-label>Email Support</ion-label>
+            </ion-item>
+            <ion-item button class="dropdown-item">
+              <ion-icon slot="start" name="phone-portrait-outline"></ion-icon>
+              <ion-label>Phone Support</ion-label>
+            </ion-item>
+          </div>
+          
+          <ion-item button>
+            <ion-icon slot="start" name="mail-outline"></ion-icon>
+            <ion-label>Inbox</ion-label>
+            <ion-badge color="danger" slot="end">16</ion-badge>
+          </ion-item>
+          
+          <ion-item button (click)="toggleFAQs()">
+            <ion-icon slot="start" name="document-text-outline"></ion-icon>
+            <ion-label>FAQS</ion-label>
+            <ion-icon slot="end" [name]="faqsExpanded ? 'chevron-down' : 'chevron-forward'"></ion-icon>
+          </ion-item>
+          <!-- FAQs Dropdown -->
+          <div class="dropdown-content" [class.expanded]="faqsExpanded">
+            <ion-item button class="dropdown-item" (click)="showFaqAnswerModal('How do I place an order?')">
+              <ion-icon slot="start" name="help-circle-outline"></ion-icon>
+              <ion-label>How do I place an order?</ion-label>
+            </ion-item>
+            <ion-item button class="dropdown-item" (click)="showFaqAnswerModal('How do I add items to favorites?')">
+              <ion-icon slot="start" name="heart-outline"></ion-icon>
+              <ion-label>How do I add items to favorites?</ion-label>
+            </ion-item>
+            <ion-item button class="dropdown-item" (click)="showFaqAnswerModal('How do I manage my cart?')">
+              <ion-icon slot="start" name="cart-outline"></ion-icon>
+              <ion-label>How do I manage my cart?</ion-label>
+            </ion-item>
+            <ion-item button class="dropdown-item" (click)="showFaqAnswerModal('How do I create an account?')">
+              <ion-icon slot="start" name="person-outline"></ion-icon>
+              <ion-label>How do I create an account?</ion-label>
+            </ion-item>
+            <ion-item button class="dropdown-item" (click)="showFaqAnswerModal('How do I search for products?')">
+              <ion-icon slot="start" name="search-outline"></ion-icon>
+              <ion-label>How do I search for products?</ion-label>
+            </ion-item>
+            <ion-item button class="dropdown-item" (click)="showFaqAnswerModal('How do ratings work?')">
+              <ion-icon slot="start" name="star-outline"></ion-icon>
+              <ion-label>How do ratings work?</ion-label>
+            </ion-item>
+            <ion-item button class="dropdown-item" (click)="showFaqAnswerModal('What payment methods do you accept?')">
+              <ion-icon slot="start" name="card-outline"></ion-icon>
+              <ion-label>What payment methods do you accept?</ion-label>
+            </ion-item>
+            <ion-item button class="dropdown-item" (click)="showFaqAnswerModal('Do you offer delivery?')">
+              <ion-icon slot="start" name="location-outline"></ion-icon>
+              <ion-label>Do you offer delivery?</ion-label>
+            </ion-item>
+            <ion-item button class="dropdown-item" (click)="showFaqAnswerModal('How do I use vouchers?')">
+              <ion-icon slot="start" name="gift-outline"></ion-icon>
+              <ion-label>How do I use vouchers?</ion-label>
+            </ion-item>
+            <ion-item button class="dropdown-item" (click)="showFaqAnswerModal('How do I customize my profile?')">
+              <ion-icon slot="start" name="settings-outline"></ion-icon>
+              <ion-label>How do I customize my profile?</ion-label>
+            </ion-item>
+          </div>
+          <ion-item button>
+            <ion-icon slot="start" name="ticket-outline"></ion-icon>
+            <ion-label>Vouchers</ion-label>
+            <ion-icon slot="end" name="chevron-forward"></ion-icon>
+          </ion-item>
+          <ion-item button>
+            <ion-icon slot="start" name="people-outline"></ion-icon>
+            <ion-label>Invite Friends</ion-label>
+            <ion-icon slot="end" name="chevron-forward"></ion-icon>
+          </ion-item>
+          <ion-item button>
+            <ion-icon slot="start" name="chatbubble-ellipses-outline"></ion-icon>
+            <ion-label>Chat with Starsbox</ion-label>
+            <ion-icon slot="end" name="chevron-forward"></ion-icon>
+          </ion-item>
+        </ion-list>
+      </div>
+    </div>
+  </ion-content>
+</ion-menu>
+
+<ion-content id="homepage-content">
+  <!-- HEADER SECTION -->
+  <div class="header-section">
+    <div class="header-inner">
+      <!-- Top Bar -->
+      <div class="top-bar">
+        <ion-menu-toggle menu="main-menu">
+        <div class="icon-btn ion-activatable ripple-parent">
+          <ion-icon class="menu" name="menu-outline"></ion-icon>
+          <ion-ripple-effect></ion-ripple-effect>
+        </div>
+        </ion-menu-toggle>
+        <img src="assets/logo.png" alt="Starbucks Logo" class="logo" />
+        <div class="header-actions"></div>
+      </div>
+
+      <!-- Personalized Greeting -->
+      <div class="greeting">
+        <h2>{{ getGreeting() }}, {{ userName }}!</h2>
+        <p>What coffee would you like to have today?</p>
+      </div>
+
+      <!-- Enhanced Search Bar -->
+      <div class="searchbar ion-activatable ripple-parent">
+        <ion-icon name="cafe-outline" class="coffee-icon"></ion-icon>
+        <input type="text" placeholder="Search for your favorite coffee..." [(ngModel)]="searchQuery" />
+        <ion-icon name="search-outline" class="search-icon"></ion-icon>
+        <ion-ripple-effect></ion-ripple-effect>
+      </div>
+
+      <!-- Category Tabs with Icons -->
+      <div class="category-tabs">
+        <button 
+          class="tab" 
+          [class.active]="activeTab === tab.id"
+          *ngFor="let tab of categoryTabs"
+          (click)="setActiveTab(tab.id)"
+        >
+          <ion-icon [name]="tab.icon"></ion-icon>
+          <span>{{ tab.name }}</span>
+          <div class="tab-indicator" *ngIf="activeTab === tab.id"></div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-container">
+    <!-- Dynamic Category Content — one section per tab from Firestore -->
+    <ng-container *ngFor="let tab of categoryTabs">
+      <ng-container *ngIf="activeTab === tab.id">
+        <div class="section-header">
+          <h3>{{ tab.name }}</h3>
+          <p>{{ tab.name === 'Coffee' ? 'All classic and iced coffees' : tab.name === 'Hot Coffee' ? 'Fresh and warm selections' : 'Teas, snacks, and more' }}</p>
+        </div>
+        <div class="featured-grid">
+          <div class="featured-card" *ngFor="let item of getFilteredItemsForTab(tab.id); trackBy: trackByName">
+            <div class="featured-media">
+              <img [src]="item.img" [alt]="item.name" />
+              <div class="new-badge" *ngIf="item.isNew">NEW</div>
+              <button type="button" class="favorite-btn" (click)="toggleFavorite(item, $event)">
+                <ion-icon [name]="item.isFavorite ? 'heart' : 'heart-outline'" [class.favorited]="item.isFavorite"></ion-icon>
+              </button>
+            </div>
+            <div class="featured-info">
+              <h4 class="featured-title">{{ item.name }}</h4>
+              <p class="featured-desc">{{ item.desc }}</p>
+              <div class="rating-price">
+                <div class="rating">
+                  <ion-icon name="star" class="star-icon"></ion-icon>
+                  <span>{{ item.rating }}</span>
+                  <span class="review-count">({{ item.reviews }})</span>
+                </div>
+                <div class="price">${{ item.price }}</div>
+              </div>
+              <button class="add-to-cart-btn ion-activatable ripple-parent" (click)="addToCart(item)">
+                <ion-icon name="cart-outline"></ion-icon>
+                <span>Add to Cart</span>
+                <ion-ripple-effect></ion-ripple-effect>
+              </button>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+    </ng-container>
+
+    <!-- Coffee Carousel (Quick Picks) -->
+    <div class="section-header">
+      <h3>Quick Picks</h3>
+      <p>Your favorite coffee, just a tap away</p>
+    </div>
+    <div class="coffee-carousel">
+      <div class="coffee-card" *ngFor="let coffee of filteredQuickPicks; trackBy: trackByName">
+        <div class="coffee-img">
+          <img [src]="coffee.img" [alt]="coffee.name" />
+          <div class="new-badge-small" *ngIf="coffee.isNew">NEW</div>
+          <button type="button" class="favorite-btn" (click)="toggleFavorite(coffee, $event)">
+            <ion-icon [name]="coffee.isFavorite ? 'heart' : 'heart-outline'" [class.favorited]="coffee.isFavorite"></ion-icon>
+          </button>
+        </div>
+        <p class="coffee-name">{{ coffee.name }}</p>
+        <div class="coffee-rating">
+          <ion-icon name="star" class="star-icon"></ion-icon>
+          <span>{{ coffee.rating }}</span>
+          <span class="review-count">({{ coffee.reviews }})</span>
+        </div>
+        <div class="coffee-price">${{ coffee.price }}</div>
+        <button class="quick-add-btn ion-activatable ripple-parent" (click)="quickAddToCart(coffee)">
+          <ion-icon name="add"></ion-icon>
+          <ion-ripple-effect></ion-ripple-effect>
+        </button>
+      </div>
+    </div>
+
+    <!-- Offers / Seasonal Specials -->
+    <div class="offers-section" *ngIf="filteredSeasonalOffers.length > 0">
+      <div class="section-header">
+        <h3>Special Offers</h3>
+        <p>Limited time deals you don't want to miss!</p>
+      </div>
+      <div class="offers-container">
+        <div class="offer-card" *ngFor="let offer of filteredSeasonalOffers">
+          <div class="offer-content">
+            <div class="offer-text">
+              <h4>{{ offer.title }}</h4>
+              <p>{{ offer.description }}</p>
+              <div class="offer-badge">{{ offer.discount }}</div>
+            </div>
+            <div class="offer-image">
+              <img [src]="offer.img" [alt]="offer.title" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <h3>Popular Right Now</h3>
+      <p>What everyone's talking about</p>
+    </div>
+      <div class="featured-grid">
+      <div class="featured-card" *ngFor="let item of filteredFeatured; trackBy: trackByName">
+        <div class="featured-media">
+          <img [src]="item.img" [alt]="item.name" />
+          <button type="button" class="favorite-btn" (click)="toggleFavorite(item, $event)">
+            <ion-icon [name]="item.isFavorite ? 'heart' : 'heart-outline'" [class.favorited]="item.isFavorite"></ion-icon>
+          </button>
+        </div>
+        <div class="featured-info">
+          <h4 class="featured-title">{{ item.name }}</h4>
+          <p class="featured-desc">{{ item.desc }}</p>
+          <div class="rating-price">
+            <div class="rating">
+              <ion-icon name="star" class="star-icon"></ion-icon>
+              <span>{{ item.rating }}</span>
+              <span class="review-count">({{ item.reviews }})</span>
+            </div>
+            <div class="price">${{ item.price }}</div>
+          </div>
+          <button class="add-to-cart-btn ion-activatable ripple-parent" (click)="addToCart(item)">
+            <ion-icon name="cart-outline"></ion-icon>
+            <span>Add to Cart</span>
+            <ion-ripple-effect></ion-ripple-effect>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="isSearchActive && !hasResults" class="section-header">
+      <p>No results found.</p>
+    </div>
+    <!-- Recently Viewed -->
+    <div class="recently-viewed" *ngIf="filteredRecentlyViewed.length > 0">
+      <div class="section-header">
+        <h3>Recently Viewed</h3>
+        <p>Pick up where you left off</p>
+      </div>
+      <div class="recent-carousel">
+        <div class="recent-card" *ngFor="let recent of filteredRecentlyViewed; trackBy: trackByRecent">
+          <img [src]="recent.img" [alt]="recent.name" />
+          <p>{{ recent.name }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Cart Button (always visible) -->
+  <div class="floating-cart" (click)="goToCart()">
+    <ion-icon name="cart"></ion-icon>
+    <span class="cart-count" *ngIf="cartItemCount > 0">{{ cartItemCount }}</span>
+  </div>
+
+  <ion-toast
+    [isOpen]="toastOpen"
+    [message]="toastMessage"
+    duration="1500"
+    position="bottom"
+    (didDismiss)="toastOpen = false">
+  </ion-toast>
+
+  <ion-modal [isOpen]="!!selectedCoffee" (didDismiss)="closeCoffeeModal()">
+    <app-coffee-detail
+      *ngIf="selectedCoffee"
+      [coffee]="selectedCoffee"
+      (addToCart)="handleAddToCart($event)"
+      (orderNow)="handleOrderNow($event)">
+    </app-coffee-detail>
+  </ion-modal>
+
+  <!-- FAQ Answer Modal -->
+  <ion-modal [isOpen]="showFaqAnswer" (didDismiss)="closeFaqAnswer()">
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>FAQ Answer</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="closeFaqAnswer()">
+            <ion-icon name="close"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content class="faq-modal-content">
+      <div class="faq-answer-container">
+        <h2 class="faq-question">{{ selectedFaq }}</h2>
+        <div class="faq-answer" *ngIf="selectedFaq">
+          <ng-container *ngIf="faqAnswers[selectedFaq] as answer">
+            <ul *ngIf="isArray(answer)">
+              <li *ngFor="let step of answer">
+                <ion-icon name="checkmark-circle" class="faq-step-icon"></ion-icon>
+                <span>{{ step }}</span>
+              </li>
+            </ul>
+            <p *ngIf="!isArray(answer)">{{ answer }}</p>
+          </ng-container>
+        </div>
+        <div class="faq-actions">
+          <ion-button fill="outline" (click)="closeFaqAnswer()">
+            <ion-icon name="checkmark" slot="start"></ion-icon>
+            Got it!
+          </ion-button>
+        </div>
+      </div>
+    </ion-content>
+  </ion-modal>
+</ion-content>
+
+<!-- Enhanced Bottom Navigation -->
+<ion-footer>
+  <div class="bottom-nav">
+    <a class="nav-btn active ion-activatable ripple-parent" routerLink="/homepage">
+      <ion-icon name="home"></ion-icon>
+      <span class="nav-label">Home</span>
+      <ion-ripple-effect></ion-ripple-effect>
+    </a>
+    <a class="nav-btn ion-activatable ripple-parent" routerLink="/favorites">
+      <ion-icon name="heart-outline"></ion-icon>
+      <span class="nav-label">Favorites</span>
+      <ion-ripple-effect></ion-ripple-effect>
+    </a>
+    <a class="nav-btn ion-activatable ripple-parent" routerLink="/profile">
+      <ion-icon name="person-outline"></ion-icon>
+      <span class="nav-label">Profile</span>
+      <ion-ripple-effect></ion-ripple-effect>
+    </a>
+  </div>
+</ion-footer>

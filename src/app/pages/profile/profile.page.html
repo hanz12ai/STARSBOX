@@ -1,0 +1,172 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Profile</ion-title>
+    <ion-buttons slot="end">
+      <ion-button *ngIf="!isEditing" (click)="startEdit()" class="edit-btn">
+        <ion-icon name="create-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="profile-content">
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="loading-container">
+    <ion-spinner name="crescent" color="primary"></ion-spinner>
+  </div>
+
+  <div *ngIf="!isLoading" class="profile-wrapper">
+
+    <!-- === PROFILE HEADER === -->
+    <div class="profile-hero">
+      <div class="avatar-ring">
+        <div class="avatar-wrapper">
+          <ion-avatar class="avatar">
+            <img [src]="avatarUrl" [alt]="fullName" />
+          </ion-avatar>
+          <ion-button *ngIf="isEditing" fill="clear" class="upload-btn" (click)="fileInput.click()">
+            <ion-icon name="camera" slot="icon-only"></ion-icon>
+          </ion-button>
+          <input type="file" #fileInput name="profilePicture" hidden accept="image/*" (change)="onFileSelected($event)" />
+        </div>
+      </div>
+
+      <!-- VIEW MODE -->
+      <ng-container *ngIf="!isEditing">
+        <h2 class="user-name">{{ fullName }}</h2>
+        <p class="user-email">{{ email }}</p>
+        <ion-button fill="outline" shape="round" class="edit-profile-btn" (click)="startEdit()">
+          <ion-icon name="create-outline" slot="start"></ion-icon>
+          Edit Profile
+        </ion-button>
+      </ng-container>
+
+      <!-- EDIT MODE -->
+      <ng-container *ngIf="isEditing">
+          <div class="edit-form">
+          <div class="edit-field">
+            <label>First Name</label>
+            <input
+              type="text"
+              name="firstName"
+              [(ngModel)]="editFirstName"
+              placeholder="First name"
+              class="edit-input"
+            />
+          </div>
+          <div class="edit-field">
+            <label>Last Name</label>
+            <input
+              type="text"
+              name="lastName"
+              [(ngModel)]="editLastName"
+              placeholder="Last name"
+              class="edit-input"
+            />
+          </div>
+          <div class="edit-actions">
+            <ion-button
+              fill="solid"
+              shape="round"
+              class="save-btn"
+              (click)="saveProfile()"
+              [disabled]="isSaving"
+            >
+              <ion-spinner *ngIf="isSaving" name="crescent" slot="start"></ion-spinner>
+              <ion-icon *ngIf="!isSaving" name="checkmark-outline" slot="start"></ion-icon>
+              {{ isSaving ? 'Saving...' : 'Save' }}
+            </ion-button>
+            <ion-button
+              fill="outline"
+              shape="round"
+              class="cancel-btn"
+              (click)="cancelEdit()"
+              [disabled]="isSaving"
+            >
+              <ion-icon name="close-outline" slot="start"></ion-icon>
+              Cancel
+            </ion-button>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+
+    <!-- === MENU LIST === -->
+    <div class="menu-section">
+      <ion-list lines="none" class="menu-list">
+        <ion-item button (click)="goTo('/favorites')" detail="true">
+          <div class="icon-wrap fav" slot="start">
+            <ion-icon name="heart-outline"></ion-icon>
+          </div>
+          <ion-label>My Favorites</ion-label>
+        </ion-item>
+
+        <ion-item button (click)="goTo('/homepage')" detail="true">
+          <div class="icon-wrap order" slot="start">
+            <ion-icon name="star-outline"></ion-icon>
+          </div>
+          <ion-label>My Orders</ion-label>
+        </ion-item>
+
+        <ion-item button (click)="goTo('/homepage')" detail="true">
+          <div class="icon-wrap wallet" slot="start">
+            <ion-icon name="wallet-outline"></ion-icon>
+          </div>
+          <ion-label>Starpay Wallet</ion-label>
+        </ion-item>
+
+        <ion-item button (click)="goTo('/homepage')" detail="true">
+          <div class="icon-wrap people" slot="start">
+            <ion-icon name="people-outline"></ion-icon>
+          </div>
+          <ion-label>Refer a Friend</ion-label>
+        </ion-item>
+      </ion-list>
+    </div>
+
+    <!-- === LOGOUT === -->
+    <div class="logout-wrap">
+      <ion-button
+        expand="block"
+        shape="round"
+        class="logout-btn"
+        (click)="logout()"
+      >
+        <ion-icon name="log-out-outline" slot="start"></ion-icon>
+        Log Out
+      </ion-button>
+    </div>
+  </div>
+
+  <ion-toast
+    [isOpen]="toastOpen"
+    [message]="toastMessage"
+    [color]="toastColor"
+    duration="2000"
+    position="bottom"
+    (didDismiss)="toastOpen = false"
+  ></ion-toast>
+</ion-content>
+
+<!-- Bottom Navigation -->
+<ion-footer>
+  <div class="bottom-nav">
+    <a class="nav-btn ion-activatable ripple-parent" (click)="goTo('/homepage')">
+      <ion-icon name="home-outline"></ion-icon>
+      <span class="nav-label">Home</span>
+    </a>
+    <a class="nav-btn ion-activatable ripple-parent" (click)="goTo('/favorites')">
+      <ion-icon name="heart-outline"></ion-icon>
+      <span class="nav-label">Favorites</span>
+    </a>
+    <a class="nav-btn active ion-activatable ripple-parent">
+      <ion-icon name="person-outline"></ion-icon>
+      <span class="nav-label">Profile</span>
+    </a>
+  </div>
+</ion-footer>

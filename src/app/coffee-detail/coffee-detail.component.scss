@@ -1,0 +1,212 @@
+.coffee-modal-bg {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.18);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.coffee-modal-card-redesign {
+  background: #fff;
+  border-radius: 32px;
+  box-shadow: 0 12px 48px rgba(27, 67, 50, 0.2);
+  width: 485px;              /* fixed width — you can change this */
+  max-width: 90vw;           /* responsive */
+  height: auto;              /* fit content */
+  max-height: 90vh;          /* make sure it doesn’t go off-screen */
+  overflow-y: auto;          /* scroll if too tall */
+  padding: 0 0 20px 0;       /* reduced padding */
+  position: relative;
+  animation: fadeIn 0.2s;
+  display: flex;
+  flex-direction: column;
+}
+
+
+.modal-img-pattern {
+  width: 100%;
+  min-height: 120px;
+  background: #1b4332 url('../../assets/beans.png') repeat center center;
+  background-size: 120px auto;
+  border-top-left-radius: 32px;
+  border-top-right-radius: 32px;
+  border-bottom-left-radius: 60% 40px;
+  border-bottom-right-radius: 60% 40px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  position: relative;
+  padding-top: 18px;
+  padding-bottom: 0;
+  z-index: 1;
+}
+.coffee-modal-img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 12px 32px rgba(27, 67, 50, 0.25);
+  background: #fff;
+  position: absolute;
+  left: 50%;
+  bottom: -60px;
+  transform: translateX(-50%);
+  z-index: 2;
+  border: 6px solid #fff;
+}
+.modal-content {
+  padding: 80px 32px 0 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding-bottom: 20px;
+}
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0;
+}
+.modal-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0;
+  color: #222;
+}
+.modal-rating {
+  display: flex;
+  align-items: center;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #f7b731;
+  gap: 2px;
+}
+.modal-rating ion-icon {
+  margin-right: 2px;
+  font-size: 1.1em;
+}
+.modal-desc {
+  font-size: 0.9rem;
+  color: #444;
+  margin-bottom: 6px;
+}
+.modal-section {
+  margin-bottom: 8px;
+}
+.modal-label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: #1b4332;
+}
+.modal-options {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.modal-options button {
+  background: #f0f4f2;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 6px 14px;
+  margin-bottom: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #2d6a4f;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  line-height: 1.2;
+}
+.modal-options button:hover {
+  background: #e6f3ee;
+  transform: translateY(-2px);
+}
+.modal-options button.selected, .modal-options button:active {
+  background: #2d6a4f;
+  color: #fff;
+  border-color: #1b4332;
+  box-shadow: 0 4px 12px rgba(45, 106, 79, 0.2);
+  transform: translateY(-2px);
+}
+.modal-actions {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: auto;
+  padding-bottom: 10px;
+}
+ion-button {
+  --background: #2d6a4f;
+  --background-hover: #1b4332;
+  --color: #fff;
+  --border-radius: 12px;
+  --box-shadow: 0 4px 10px rgba(45, 106, 79, 0.25);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  min-height: 44px;
+  transition: all 0.3s ease;
+}
+ion-button::part(native):hover {
+  transform: scale(1.02);
+}
+ion-button[color=success] {
+  --background: #d8f3dc;
+  --background-hover: #b7e4c7;
+  --color: #1b4332;
+  --box-shadow: none;
+}
+ion-button[color=primary] {
+  --background: #2d6a4f;
+  --background-hover: #1b4332;
+  --color: #fff;
+}
+.close-btn {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  background: rgba(0,0,0,0.08);
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-size: 22px;
+  color: #333;
+  cursor: pointer;
+  z-index: 10;
+  transition: background 0.2s;
+}
+.close-btn:hover { background: rgba(0,0,0,0.18); }
+@media (max-width: 500px) {
+  .coffee-modal-card-redesign {
+    max-width: 95vw;
+    min-width: 0;
+    border-radius: 20px;
+    height: auto;
+    max-height: 95vh;
+  }
+  .modal-img-pattern {
+    border-top-left-radius: 18px;
+    border-top-right-radius: 18px;
+    min-height: 90px;
+    border-bottom-left-radius: 60% 24px;
+    border-bottom-right-radius: 60% 24px;
+  }
+  .coffee-modal-img {
+    width: 80px;
+    height: 80px;
+    bottom: -40px;
+    border-width: 4px;
+  }
+  .modal-content {
+    padding: 50px 16px 0 16px;
+    padding-bottom: 16px;
+  }
+}

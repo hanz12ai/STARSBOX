@@ -1,0 +1,46 @@
+<div class="coffee-modal-bg">
+  <div class="coffee-modal-card-redesign">
+    <button class="close-btn" (click)="$event.stopPropagation(); addToCart.emit(undefined)">×</button>
+    <div class="modal-img-pattern">
+      <img [src]="coffee?.image" [alt]="coffee?.name" class="coffee-modal-img" />
+    </div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <span class="modal-title">{{ coffee?.name }}</span>
+        <span class="modal-rating">
+          <ion-icon name="star" color="warning"></ion-icon>
+          <span>{{ coffee?.rating || 4.5 }}</span>
+        </span>
+      </div>
+      <div class="modal-desc">{{ coffee?.desc || 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.' }}</div>
+      <div class="modal-section">
+        <div class="modal-label">Choose Your Milk</div>
+        <div class="modal-options">
+          <button *ngFor="let milk of milkOptions" [class.selected]="selectedMilk === milk" (click)="selectedMilk = milk">{{ milk }}</button>
+        </div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-label">Coffee Size</div>
+        <div class="modal-options">
+          <button *ngFor="let size of sizeOptions" [class.selected]="selectedSize === size" (click)="selectedSize = size">{{ size }}</button>
+        </div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-label">Sugar Level</div>
+        <div class="modal-options">
+          <button *ngFor="let sugar of sugarOptions" [class.selected]="selectedSugar === sugar" (click)="selectedSugar = sugar">{{ sugar }}</button>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <ion-button expand="block" color="primary" (click)="onAddToCart()">
+          <ion-icon slot="start" name="cart-outline"></ion-icon>
+          Add to Cart
+        </ion-button>
+        <ion-button expand="block" color="success" (click)="onOrderNow()">
+          <ion-icon slot="start" name="flash-outline"></ion-icon>
+          Order Now
+        </ion-button>
+      </div>
+    </div>
+  </div>
+</div>

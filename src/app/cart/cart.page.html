@@ -1,0 +1,324 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Cart</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="closeCart()">
+        <ion-icon name="close-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Coffee Cart</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <!-- Address & Payment Summary -->
+  <ion-list *ngIf="cartItems.length > 0">
+    <ion-item lines="full">
+      <ion-label>
+        <h2>Delivery Address</h2>
+        <p>{{ userAddressDisplay || 'Not set' }}</p>
+      </ion-label>
+      <ion-button fill="clear" (click)="openSetupModal()">Set / Edit</ion-button>
+    </ion-item>
+    <ion-item lines="full">
+      <ion-label>
+        <h2>Payment Method</h2>
+        <p>{{ paymentMethod || 'Not set' }}</p>
+      </ion-label>
+      <ion-button fill="clear" (click)="openSetupModal()">Set / Edit</ion-button>
+    </ion-item>
+    <ion-item *ngIf="!hasAddressAndPayment()">
+      <ion-label>
+        <p>Please set your delivery address and payment method before proceeding.</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+  <!-- Show last order card even when there are items -->
+  <div *ngIf="cartItems.length > 0 && lastOrder" class="order-card" style="margin:16px; margin-top:8px;">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Your Order</ion-card-title>
+        <ion-card-subtitle>{{ lastOrder.status || 'Preparing your order' }}</ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content>
+        <p><strong>Delivery:</strong> {{ lastOrder.address }}</p>
+        <p><strong>Payment:</strong> {{ lastOrder.payment }}</p>
+        <p><strong>Total:</strong> ${{ lastOrder.total.toFixed(2) }}</p>
+        <ion-button expand="block" shape="round" color="success" (click)="viewOrderDetails()">View Order Details</ion-button>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <ion-list *ngIf="cartItems.length > 0; else emptyCart">
+    <ion-item *ngFor="let item of cartItems; let i = index">
+      <ion-avatar slot="start">
+        <img [src]="item.imageUrl" [alt]="item.name" />
+      </ion-avatar>
+      <ion-label>
+        <h2>{{ item.name }}</h2>
+        <div class="item-lines">
+          <div class="row" *ngIf="item.milk || item.size || item.sugar">
+            <span class="cell" *ngIf="item.milk">Milk: {{ item.milk }}</span>
+            <span class="sep" *ngIf="item.milk && (item.size || item.sugar)">•</span>
+            <span class="cell" *ngIf="item.size">Size: {{ item.size }}</span>
+            <span class="sep" *ngIf="item.size && item.sugar">•</span>
+            <span class="cell" *ngIf="item.sugar">Sugar: {{ item.sugar }}</span>
+          </div>
+          <div class="row">
+            <span class="cell">Unit: ${{ item.unitPrice }}</span>
+            <span class="sep">•</span>
+            <span class="cell">Qty: {{ item.quantity }}</span>
+            <span class="sep">•</span>
+            <span class="cell">Line: ${{ (item.unitPrice * item.quantity).toFixed(2) }}</span>
+          </div>
+        </div>
+      </ion-label>
+      <div slot="end" class="qty-controls" style="display:flex;align-items:center;gap:1px;">
+        <ion-button size="small" fill="outline" style="--padding-start:6px; --padding-end:6px; min-width:auto" (click)="decQty(i)">-</ion-button>
+        <ion-input type="number" style="width:30px" [value]="item.quantity" (ionChange)="setQty(i, ($any($event.detail.value) ?? item.quantity))"></ion-input>
+        <ion-button size="small" fill="outline" style="--padding-start:4px; --padding-end:4px; min-width:auto" (click)="incQty(i)">+</ion-button>
+      </div>
+      <ion-button fill="clear" color="primary" (click)="editItem(i)">
+        <ion-icon name="create-outline"></ion-icon>
+      </ion-button>
+      <ion-button fill="clear" color="danger" (click)="removeItem(i)">
+        <ion-icon name="trash-outline"></ion-icon>
+      </ion-button>
+    </ion-item>
+  </ion-list>
+  <ng-template #emptyCart>
+    <div class="empty-cart-msg">
+      <p>Your cart is empty.</p>
+    </div>
+    <div *ngIf="lastOrder" class="order-card" style="margin:16px;">
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>Your Order</ion-card-title>
+          <ion-card-subtitle>{{ lastOrder.status || 'Preparing your order' }}</ion-card-subtitle>
+        </ion-card-header>
+        <ion-card-content>
+          <p><strong>Delivery:</strong> {{ lastOrder.address }}</p>
+          <p><strong>Payment:</strong> {{ lastOrder.payment }}</p>
+          <p><strong>Total:</strong> ${{ lastOrder.total.toFixed(2) }}</p>
+          <ion-button expand="block" shape="round" color="success" (click)="viewOrderDetails()">View Order Details</ion-button>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </ng-template>
+</ion-content>
+
+<ion-footer *ngIf="cartItems.length > 0">
+  <ion-toolbar>
+    <ion-title>Total: ${{ totalAmount.toFixed(2) }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button shape="round" color="primary" [disabled]="!canCheckout" (click)="checkout()">Checkout</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-footer>
+
+<ion-modal [isOpen]="!!selectedCoffee" (didDismiss)="closeEditModal()" keepContentsMounted="true" initialBreakpoint="0.75" [breakpoints]="[0, 0.75, 1]">
+  <ng-template>
+    <app-coffee-detail
+      *ngIf="coffeeForModal"
+      [coffee]="coffeeForModal"
+      (addToCart)="handleApplyEdit($event)"
+      (orderNow)="handleApplyEdit($event)">
+    </app-coffee-detail>
+  </ng-template>
+  
+</ion-modal>
+
+<!-- Setup Address & Payment Modal -->
+<ion-modal [isOpen]="setupModalOpen" (didDismiss)="setupModalOpen = false" keepContentsMounted="true" initialBreakpoint="0.75" [breakpoints]="[0, 0.75, 1]">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>Set Address & Payment</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="setupModalOpen = false">
+            Close
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content class="ion-padding">
+      <ion-list>
+        <ion-item>
+          <ion-label position="stacked">Full Name</ion-label>
+          <ion-input placeholder="e.g., Juan Dela Cruz" [(ngModel)]="addressForm.name"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="stacked">Phone Number</ion-label>
+          <ion-input type="tel" placeholder="e.g., 09xxxxxxxxx" [(ngModel)]="addressForm.phone"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="stacked">Street</ion-label>
+          <ion-input placeholder="House No., Street" [(ngModel)]="addressForm.street"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="stacked">City</ion-label>
+          <ion-input placeholder="City" [(ngModel)]="addressForm.city"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="stacked">Postal Code</ion-label>
+          <ion-input type="text" placeholder="e.g., 1000" [(ngModel)]="addressForm.postalCode"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label position="stacked">Payment Method</ion-label>
+          <ion-select interface="popover" placeholder="Select method" [(ngModel)]="paymentMethod">
+            <ion-select-option *ngFor="let opt of paymentOptions" [value]="opt">{{ opt }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </ion-list>
+      <div class="ion-text-right ion-padding-top">
+        <ion-button fill="clear" (click)="setupModalOpen = false">Cancel</ion-button>
+        <ion-button color="primary" (click)="saveAddressPayment()">Save</ion-button>
+      </div>
+    </ion-content>
+  </ng-template>
+</ion-modal>
+
+<!-- Missing Setup Alert -->
+<ion-alert
+  [isOpen]="alertMissingOpen"
+  header="Action required"
+  message="Please set your delivery address and payment method before proceeding."
+  [buttons]="alertButtons"
+  (didDismiss)="alertMissingOpen = false">
+</ion-alert>
+
+<ion-toast
+  [isOpen]="toastOpen"
+  [message]="toastMessage"
+  duration="1500"
+  position="bottom"
+  (didDismiss)="toastOpen = false">
+</ion-toast>
+  
+  <div class="toast-backdrop" [class.show]="centerToastVisible || centerToastHiding"></div>
+  <div id="checkout-toast" class="toast" role="status" aria-live="polite" aria-atomic="true"
+     [class.show]="centerToastVisible" [class.hiding]="centerToastHiding">
+    <div class="toast__glow"></div>
+    <div class="toast__content">
+      <h3 class="toast__title">Order Successful!</h3>
+      <p class="toast__text">Your order has been placed successfully.</p>
+    </div>
+    <div class="toast__actions">
+      <button type="button" class="toast__btn" (click)="hideCustomToast()">OK</button>
+    </div>
+  </div>
+
+<style>
+  :root {
+    /* 🌿 Premium Theme Palette */
+    --toast-bg: #d8f3dc; 
+    --toast-border: rgba(45, 106, 79, 0.2); 
+    --toast-glow: rgba(45, 106, 79, 0.15); 
+    --toast-text: #1b4332; 
+    --toast-subtext: #2d6a4f; 
+    --toast-radius: 16px;
+    --toast-shadow: 0 8px 24px rgba(0, 0, 0, 0.15),
+                    0 0 0 1px rgba(102, 187, 106, 0.25);
+    --toast-duration: 0.4s;
+  }
+
+  .toast-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.1); 
+    z-index: 2147483646;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--toast-duration) ease, visibility var(--toast-duration) ease;
+    pointer-events: none;
+  }
+  .toast-backdrop.show { opacity: 1; visibility: visible; }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, calc(-50% + 8px)) scale(.98);
+    z-index: 2147483647;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-auto-flow: row;
+    align-items: center;
+    gap: 10px;
+    padding: 20px 22px;
+    width: min(86vw, 320px);
+    color: var(--toast-text);
+    background: var(--toast-bg);
+    border-radius: var(--toast-radius);
+    border: 1px solid var(--toast-border);
+    box-shadow: var(--toast-shadow);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity var(--toast-duration) ease,
+      transform var(--toast-duration) cubic-bezier(.22,1,.36,1),
+      visibility var(--toast-duration) ease;
+  }
+
+  .toast.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .toast.hiding {
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, calc(-50% + 8px)) scale(.98);
+  }
+
+  .toast__content { display: grid; gap: 4px; text-align: center; }
+  .toast__title { 
+    margin: 0; 
+    color: var(--toast-text); 
+    font: 700 1.05rem/1.3 "Poppins", system-ui; 
+    letter-spacing: 0.3px;
+  }
+  .toast__text { 
+    margin: 0; 
+    font: 400 .9rem/1.4 "Poppins", system-ui; 
+    color: var(--toast-subtext); 
+  }
+
+  .toast__actions { 
+    grid-column: 1 / -1; 
+    display: flex; 
+    justify-content: center; 
+    margin-top: 10px; 
+    padding-top: 8px; 
+    border-top: 1px solid rgba(102, 187, 106, 0.35); 
+  }
+
+  .toast__btn {
+    appearance: none;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(135deg, #2d6a4f, #1b4332);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    font: 600 0.9rem/1 "Poppins", system-ui;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    transition: transform .15s ease, opacity .2s ease, box-shadow .2s ease;
+  }
+  .toast__btn:hover { opacity: .95; }
+  .toast__btn:active { transform: translateY(1px); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .toast { transition: none; }
+  }
+</style>
+

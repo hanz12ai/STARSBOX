@@ -1,0 +1,41 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Favorites</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="close()">
+        <ion-icon name="close-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+  </ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Favorites</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-list *ngIf="favorites.length > 0; else emptyFavs">
+    <ion-item *ngFor="let item of favorites">
+      <ion-avatar slot="start">
+        <img [src]="item.imageUrl" [alt]="item.name" />
+      </ion-avatar>
+      <ion-label>
+        <h2>{{ item.name }}</h2>
+        <p>Milk: {{ item.milk }}, Size: {{ item.size }}, Sugar: {{ item.sugar }}</p>
+        <p>Price: ${{ item.price }}</p>
+      </ion-label>
+      <ion-button type="button" fill="clear" color="danger" (click)="remove(item.id, $event)">
+        <ion-icon name="heart-dislike-outline"></ion-icon>
+      </ion-button>
+    </ion-item>
+  </ion-list>
+  <ng-template #emptyFavs>
+    <div class="empty-fav-msg">
+      <p>No favorites yet.</p>
+    </div>
+  </ng-template>
+</ion-content>
+
+

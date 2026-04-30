@@ -1,0 +1,83 @@
+ion-content {
+  --background: #fdfdfd;
+}
+
+ion-list {
+  background: transparent;
+  padding: 16px;
+}
+
+ion-item {
+  --background: #ffffff;
+  --border-radius: 20px;
+  --padding-start: 16px;
+  --inner-padding-end: 16px;
+  --inner-padding-top: 16px;
+  --inner-padding-bottom: 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 24px rgba(27, 67, 50, 0.08);
+  border: 1px solid rgba(45, 106, 79, 0.05);
+  --border-width: 0;
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+ion-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(27, 67, 50, 0.15);
+}
+
+ion-avatar {
+  width: 70px;
+  height: 70px;
+  border-radius: 16px;
+  background: #d8f3dc;
+  padding: 8px;
+  margin-right: 16px;
+}
+
+ion-avatar img {
+  object-fit: contain;
+}
+
+ion-label h2 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #1b4332;
+  margin-bottom: 6px;
+}
+
+ion-label p {
+  color: #2d6a4f;
+  font-weight: 500;
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+}
+
+ion-button[color="danger"] {
+  --background: #ffeaef;
+  --color: #ff3158;
+  --border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  --box-shadow: 0 4px 12px rgba(255, 49, 88, 0.2);
+  transition: all 0.2s;
+}
+
+ion-button[color="danger"]::part(native):hover {
+  --background: #ff3158;
+  --color: #ffffff;
+  transform: scale(1.1);
+}
+
+ion-button[color="danger"] ion-icon {
+  font-size: 24px;
+}
+
+.empty-fav-msg {
+  text-align: center;
+  padding: 48px 24px;
+  color: #2d6a4f;
+  font-weight: 600;
+  font-size: 1.1rem;
+}

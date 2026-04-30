@@ -1,0 +1,68 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper function to check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Helper to check if the user is accessing their own data
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+
+    // Helper to check if the user is an admin
+    function isAdmin() {
+      return isAuthenticated() && 
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // === USERS COLLECTION ===
+    match /users/{userId} {
+      allow read: if isAuthenticated();
+      allow write: if isOwner(userId) || isAdmin();
+    }
+
+    // === PRODUCTS COLLECTION ===
+    match /products/{productId} {
+      allow read: if true; 
+      allow write: if isAdmin();
+    }
+
+    // === CATEGORIES COLLECTION ===
+    match /categories/{categoryId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // === VOUCHERS COLLECTION ===
+    match /vouchers/{voucherId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    // === MESSAGES COLLECTION ===
+    match /messages/{messageId} {
+      allow read, write: if isAuthenticated(); // Users can send/read messages, Admin can reply
+    }
+
+    // === FAVORITES COLLECTION ===
+    match /favorites/{favoriteId} {
+      allow read, write: if isAuthenticated() && (request.auth.uid == resource.data.userId || isAdmin());
+    }
+
+    // === CARTS COLLECTION ===
+    match /carts/{cartId} {
+      allow read, write: if isAuthenticated() && (request.auth.uid == resource.data.userId || isAdmin());
+    }
+
+    // === ORDERS COLLECTION ===
+    match /orders/{orderId} {
+      allow read: if isAuthenticated() && (request.auth.uid == resource.data.userId || isAdmin());
+      allow create: if isAuthenticated();
+      allow update: if isAdmin(); // Only admin can update order status
+      allow delete: if isAdmin();
+    }
+  }
+}

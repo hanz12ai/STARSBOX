@@ -1,0 +1,55 @@
+<ion-content class="os-container">
+  <div class="os-card">
+    <button class="os-close" (click)="goOrders()">
+      <ion-icon name="close"></ion-icon>
+    </button>
+
+    <div class="os-banner">
+      <div class="os-banner-left">
+        <ion-icon name="bicycle-outline"></ion-icon>
+      </div>
+      <div class="os-banner-center">
+        <div class="os-banner-title">Estimated delivery</div>
+        <div class="os-banner-window">{{ estimatedWindow }}</div>
+      </div>
+      <div class="os-banner-right"></div>
+    </div>
+
+    <h2 class="os-title">Order Summary</h2>
+
+    <ion-list lines="full" class="os-list" *ngIf="items.length > 0; else empty">
+      <ion-item *ngFor="let it of items">
+        <ion-avatar slot="start" *ngIf="it.image">
+          <img [src]="it.image" [alt]="it.name"/>
+        </ion-avatar>
+        <ion-label>
+          <h3>{{ it.name }}</h3>
+          <p *ngIf="it.details">{{ it.details }}</p>
+          <p>Qty: {{ it.quantity }}</p>
+        </ion-label>
+        <div slot="end" class="os-price">
+          {{ currency }}{{ (it.price || 0) * (it.quantity || 1) | number:'1.2-2' }}
+        </div>
+      </ion-item>
+    </ion-list>
+    <ng-template #empty>
+      <div class="os-empty">No items found.</div>
+    </ng-template>
+
+    <div class="os-countdown" *ngIf="!delivered">
+      Arriving in <b>{{ minutesLeft }}m {{ secondsLeft % 60 | number:'2.0' }}s</b>
+    </div>
+    <ion-progress-bar [value]="progressValue" color="success"></ion-progress-bar>
+
+    <div class="os-total">
+      <div>Total</div>
+      <div class="os-total-amt">{{ currency }}{{ total | number:'1.2-2' }}</div>
+    </div>
+
+    <div class="os-actions">
+      <ion-button expand="block" shape="round" class="os-primary" (click)="markReceived()">Order Received</ion-button>
+    </div>
+  </div>
+
+  <ion-toast [isOpen]="deliveredToast" message="Successfully delivered" duration="1500" position="middle" (didDismiss)="onDeliveredToastDismiss()"></ion-toast>
+</ion-content>

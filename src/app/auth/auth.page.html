@@ -1,0 +1,133 @@
+<ion-content class="auth-page" [scrollY]="true" fullscreen="true">
+
+  <div class="auth-container">
+    <!-- Home Button -->
+    <ion-button
+      class="home-btn"
+      fill="solid"
+      shape="round"
+      size="small"
+      (click)="goToHome()"
+      aria-label="Go to Home Page"
+    >
+      <ion-icon name="home-outline" slot="icon-only"></ion-icon>
+    </ion-button>
+
+    <!-- Logo -->
+    <img src="assets/logo.png" alt="Logo" class="logo" />
+
+    <div class="title-container">
+      <h1><span class="highlight">STAR</span>SBOX</h1>
+      <h3><span class="highlight">ΣΤΑΡ</span>ΣΒΟΞ</h3>
+    </div>
+
+    <h1 class="logs">{{ isLogin ? 'LOG IN' : 'SIGN UP' }}</h1>
+
+    <!-- Login Form -->
+    <div *ngIf="isLogin">
+      <ion-item class="custom-input" lines="none">
+        <input 
+          placeholder="Email" 
+          type="email" 
+          [(ngModel)]="email" 
+          name="loginEmail" 
+          [ngModelOptions]="{standalone: true}"
+          required
+          inputmode="email"
+          autocomplete="email"
+        />
+      </ion-item>
+      <ion-item class="custom-input" lines="none">
+        <input 
+          placeholder="Password" 
+          type="password" 
+          [(ngModel)]="password" 
+          name="loginPassword" 
+          [ngModelOptions]="{standalone: true}"
+          required
+          autocomplete="current-password"
+        />
+      </ion-item>
+      <ion-button expand="block" shape="round" class="main-btn" (click)="handleLogin()">Sign In</ion-button>
+      <ion-button fill="clear" size="small" (click)="openForgotPassword()">Forgot Password?</ion-button>
+    </div>
+
+    <!-- Sign Up Form -->
+    <div *ngIf="!isLogin">
+      <ion-item class="custom-input" lines="none">
+        <input 
+          placeholder="First Name" 
+          type="text" 
+          [(ngModel)]="firstName" 
+          name="firstName" 
+          [ngModelOptions]="{standalone: true}"
+          required
+          inputmode="text"
+          autocomplete="given-name"
+        />
+      </ion-item>
+      <ion-item class="custom-input" lines="none">
+        <input 
+          placeholder="Last Name" 
+          type="text" 
+          [(ngModel)]="lastName" 
+          name="lastName" 
+          [ngModelOptions]="{standalone: true}"
+          required
+          inputmode="text"
+          autocomplete="family-name"
+        />
+      </ion-item>
+      <ion-item class="custom-input" lines="none">
+        <input 
+          placeholder="Email" 
+          type="email" 
+          [(ngModel)]="email" 
+          name="signupEmail" 
+          [ngModelOptions]="{standalone: true}"
+          required
+          inputmode="email"
+          autocomplete="email"
+        />
+      </ion-item>
+      <ion-item class="custom-input" lines="none">
+        <input 
+          placeholder="Password" 
+          type="password" 
+          [(ngModel)]="password" 
+          name="signupPassword" 
+          [ngModelOptions]="{standalone: true}"
+          required
+          autocomplete="new-password"
+        />
+      </ion-item>
+      <ion-item class="custom-input" lines="none">
+        <input 
+          placeholder="Confirm Password" 
+          type="password" 
+          [(ngModel)]="confirmPassword" 
+          name="confirmPassword" 
+          [ngModelOptions]="{standalone: true}"
+          required
+          autocomplete="new-password"
+        />
+      </ion-item>
+      <ion-button expand="block" shape="round" class="main-btn" (click)="handleSignUp()">Register</ion-button>
+    </div>
+
+    <p (click)="toggleAuth()" class="toggle-link">
+      {{ isLogin ? "Don't have an account? Sign Up" : "Already have an account? Login" }}
+    </p>
+
+    <div class="social-container">
+      <div class="divider">
+        <span>OR</span>
+      </div>
+      
+      <ion-button expand="block" fill="outline" class="google-btn" (click)="handleGoogleLogin()">
+        <ion-icon name="logo-google" slot="start"></ion-icon>
+        Continue with Google
+      </ion-button>
+    </div>
+  </div>
+</ion-content>
